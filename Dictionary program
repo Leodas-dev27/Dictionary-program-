@@ -1,0 +1,68 @@
+# Initialize dictionary
+my_dict = {}
+
+def add_word():
+    word = input("Enter the word: ")
+    meaning = input("Enter its meaning: ")
+    my_dict[word] = meaning
+    print(f"Word '{word}' added successfully!")
+
+def search_word():
+    word = input("Enter the word to search: ")
+    if word in my_dict:
+        print(f"{word} : {my_dict[word]}")
+    else:
+        print(f"Word '{word}' not found in dictionary.")
+
+def update_word():
+    word = input("Enter the word to update: ")
+    if word in my_dict:
+        meaning = input("Enter the new meaning: ")
+        my_dict[word] = meaning
+        print(f"Word '{word}' updated successfully!")
+    else:
+        print(f"Word '{word}' not found in dictionary.")
+
+def delete_word():
+    word = input("Enter the word to delete: ")
+    if word in my_dict:
+        del my_dict[word]
+        print(f"Word '{word}' deleted successfully!")
+    else:
+        print(f"Word '{word}' not found in dictionary.")
+
+def display_dictionary():
+    if my_dict:
+        print("Dictionary contents:")
+        for word, meaning in my_dict.items():
+            print(f"{word} : {meaning}")
+    else:
+        print("Dictionary is empty.")
+
+# Menu-driven program
+while True:
+    print("\n===== Dictionary Menu =====")
+    print("1. Add Word")
+    print("2. Search Word")
+    print("3. Update Word")
+    print("4. Delete Word")
+    print("5. Display Dictionary")
+    print("6. Exit")
+
+    choice = input("Enter your choice (1-6): ")
+
+    if choice == '1':
+        add_word()
+    elif choice == '2':
+        search_word()
+    elif choice == '3':
+        update_word()
+    elif choice == '4':
+        delete_word()
+    elif choice == '5':
+        display_dictionary()
+    elif choice == '6':
+        print("Exiting program. Goodbye!")
+        break
+    else:
+        print("Invalid choice. Please enter a number between 1 and 6.")
